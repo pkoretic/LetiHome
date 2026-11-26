@@ -113,6 +113,21 @@ Popup
                     checked: settingsProvider.showDate
                     onCheckedChanged: settingsProvider.showDate = checked
                     KeyNavigation.up: showClockSwitch
+                    KeyNavigation.down: useShortDateSwitch
+                }
+
+                Switch
+                {
+                    id: useShortDateSwitch
+                    text: qsTr("Use short date format")
+                    enabled: settingsProvider.showDate
+                    Keys.onEnterPressed: checked = !checked
+                    Keys.onLeftPressed: checked = false
+                    Keys.onRightPressed: checked = true
+                    checked: settingsProvider.useShortDate
+                    onCheckedChanged: settingsProvider.useShortDate = checked
+                    KeyNavigation.up: showDateSwitch
+                    KeyNavigation.down: showTopIconsSwitch
                 }
 
                 Switch
@@ -125,7 +140,7 @@ Popup
                     checked: settingsProvider.showTopIcons
                     onCheckedChanged: settingsProvider.showTopIcons = checked
 
-                    KeyNavigation.up: showDateSwitch
+                    KeyNavigation.up: useShortDateSwitch
                 }
 
                 Switch

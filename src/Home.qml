@@ -106,6 +106,7 @@ Rectangle
         is24HourFormat: r.platformProvider.is24HourFormat()
         showClock: r.settingsProvider.showClock
         showDate: r.settingsProvider.showDate
+        useShortDate: r.settingsProvider.useShortDate
         KeyNavigation.down: appsLoader
         Keys.onBackPressed: appsLoader.focus = true
         onSettingsClicked: r.navigationProvider.go("/options")

@@ -13,6 +13,7 @@ FocusScope
     property alias running: updateTimer.running
     property bool showClock
     property alias showDate: date.visible
+    property bool useShortDate: false
     property bool showIcons
 
     implicitHeight: childrenRect.height
@@ -159,7 +160,8 @@ FocusScope
         Text
         {
             id: date
-            text: root.currentDate.toDateString()
+            text: root.useShortDate ? root.currentDate.toLocaleDateString(Qt.locale(), Locale.ShortFormat)
+                                    : root.currentDate.toLocaleDateString()
             font.pixelSize: 22
             color: Qt.color("#ffffff")
             style: Text.Outline

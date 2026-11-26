@@ -8,6 +8,7 @@ Settings
     property bool alignToBottom: true
     property bool showClock: true
     property bool showDate: true
+    property bool useShortDate: false
     property bool useLoremPicsumWallpaper: false
     property string wallpaperUrl: ""
     property bool showAsList: true
